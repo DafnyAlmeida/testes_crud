@@ -8,8 +8,6 @@
     $produtos = $consulta->fetchAll(PDO::FETCH_OBJ);
 
     $totalProdutos = count($produtos);
-
-    $padrao = numfmt_create("pt_BR", NumberFormatter::CURRENCY);
 ?>
 
 <!DOCTYPE html>
@@ -33,9 +31,10 @@
         </div>
         <div class="flex gap-4">
             <a href="index.php" class="px-4 py-2 rounded-lg bg-blue-100 text-blue-700 items-center gap-2">
+                <i class="fa-solid fa-list"></i>
                 Listar Produtos
             </a>
-            <a href="create.php" class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 items-center gap-2">Adicionar Produto</a>
+            <a href="create.php" class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 items-center gap-2"> <i class="fa-solid fa-plus"></i> Adicionar Produto</a>
         </div>
     </header>
     <main class="py-7 px-9 flex flex-col justify-between gap-10 h-[calc(100vh-120px)] bg-gray-100">
@@ -46,7 +45,7 @@
             </div>
             <div class="h-10 px-4 bg-gray-200 items-center flex rounded-lg">
                 <p class="text-black">
-                    <?=  $totalProdutos?> produtos
+                    <?=$totalProdutos?> produtos
                 </p>
             </div>
         </div>
@@ -54,43 +53,45 @@
             <table class="w-full h-full">
                 <thead class="bg-gray-100">
                     <tr class="rounded-lg">
-                        <th class="px-6 py-4 text-left uppercase font-medium text-sm text-gray-500">ID</th>
-                        <th class="px-6 py-4 text-left uppercase font-medium text-sm text-gray-500">Nome do produto</th>
-                        <th class="px-6 py-4 text-left uppercase font-medium text-sm text-gray-500">Categoria</th>
-                        <th class="px-6 py-4 text-left uppercase font-medium text-sm text-gray-500">Preço</th>
-                        <th class="px-6 py-4 text-left uppercase font-medium text-sm text-gray-500">Estoque</th>
-                        <th class="px-6 py-4 text-left uppercase font-medium text-sm text-gray-500">Ações</th>
+                        <th class="px-6 py-4 text-left uppercase font-medium text-xs text-gray-500">ID</th>
+                        <th class="px-6 py-4 text-left uppercase font-medium text-xs text-gray-500">Nome do produto</th>
+                        <th class="px-6 py-4 text-left uppercase font-medium text-xs text-gray-500">Categoria</th>
+                        <th class="px-6 py-4 text-left uppercase font-medium text-xs text-gray-500">Preço</th>
+                        <th class="px-6 py-4 text-left uppercase font-medium text-xs text-gray-500">Estoque</th>
+                        <th class="px-6 py-4 text-left uppercase font-medium text-xs text-gray-500">Ações</th>
                     </tr>
                 </thead>
                 <tbody class="text-start divide-y divide-gray-200 bg-white">
                     <?php foreach ($produtos as $produto): ?>
                         <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4">
+                            <td class="px-6 py-4 text-sm">
                                 #<?= $produto->id ?>
                             </td>
-                            <td class="px-6 py-4">
+                            <td class="px-6 py-4 font-medium text-sm">
                                 <?= $produto->nome_produto?>
                             </td>
-                            <td class="px-6 py-4">
-                                <?= $produto->nome_categoria ?>
+                            <td class="px-6 py-4 font-medium items-center flex text-sm h-full">
+                                <div class="border-gray-200 border-1 rounded-2xl px-3 py-1 text-center items-center flex shadow"><?= $produto->nome_categoria ?></div>
                             </td>
-                            <td class="px-6 py-4">
-                                <?=
-                                    numfmt_format_currency($padrao, $produto->preco, "BRL")
+                            <td class="px-6 py-4 text-sm">
+                                 <?= "R$ " .
+                                    number_format($produto->preco, 2, ",", ".");
                                 ?>
                             </td>
-                            <td class="px-6 py-4">
-                                <?= $produto->estoque . " unidades"?>
+                            <td class="px-6 py-4 font-medium text-sm">
+                                <?= $produto->estoque . " unidades" ?>
                             </td>
                             <td class="px-6 py-4 flex gap-5 items-center">
-                                <a href="update.php?id=<?= $produto->id ?>" class="text-blue-400">
-                                    <i class="fa-regular fa-pen-to-square"></i>
-                                    Editar
-                                </a>
-                                <a href="actions/delete.php?id=<?= $produto->id ?>" onclick="return confirm('Deseja realmente excluir permanentemente o <?= $produto->nome_produto ?>?')" class="text-red-400">
-                                    <i class="fa-regular fa-trash-can"></i>
-                                    Excluir
-                                </a>
+                                <div class="flex h-full w-full gap-5 items-center justify-center">
+                                    <a href="update.php?id=<?= $produto->id ?>" class="text-blue-600 font-medium text-sm">
+                                        <i class="fa-regular fa-pen-to-square"></i>
+                                        Editar
+                                    </a>
+                                    <a href="actions/delete.php?id=<?= $produto->id ?>" onclick="return confirm('Deseja realmente excluir permanentemente o <?= $produto->nome_produto ?>?')" class="text-red-600 font-medium text-sm">
+                                        <i class="fa-regular fa-trash-can"></i>
+                                        Excluir
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>
